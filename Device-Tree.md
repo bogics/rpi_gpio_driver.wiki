@@ -1,7 +1,8 @@
 ### Literature:
 * [www.raspberrypi.org   ~ device-tree documentation](https://www.raspberrypi.org/documentation/configuration/device-tree.md)
 * [free-electrons.com    ~ device-tree-dummies.](http://free-electrons.com/pub/conferences/2013/elce/petazzoni-device-tree-dummies/petazzoni-device-tree-dummies.pdf)
-* [www.kernel.org        ~ Documentation/devicetree/overlay-notes.txt](https://www.kernel.org/doc/Documentation/)
+* [www.kernel.org        ~ Documentation/devicetree/overlay-notes.txt](https://www.kernel.org/doc/Documentation/devicetree/overlay-notes.txt)
+* [www.kernel.org        ~ Documentation/devicetree/bindings/interrupt-controller/brcm,bcm2835-armctrl-ic.txt](https://www.kernel.org/doc/Documentation/devicetree/bindings/interrupt-controller/brcm%2Cbcm2835-armctrl-ic.txt)
 * [www.patternagents.com ~ devicetree-overview](http://www.patternagents.com/news/2015/01/28/devicetree-overview.html)
 * [www.patternagents.com ~ devicetree-overlays](http://patternagents.com/news/2015/01/29/devicetree-overlays.html)
 * [elinux.org            ~ Device Tree Usage](http://elinux.org/Device_Tree_Usage)
@@ -32,7 +33,10 @@ Device Tree source filed are stored in _arch/arm/boot/dts_.
 		
 			test_gpio: test_gpio@7e200000 {
 				compatible = "test_gpio";
-				reg = <0x7e200000 0xb4>;
+				reg = <0x7e200000 0xa0>;
+				interrupts = <2 17>;
+				interrupt-controller;
+				#interrupt-cells = <2>;
 				status = "okay";
 			};
 		};
@@ -77,7 +81,10 @@ The connection between a kernel driver and the “compatible” entries it shoul
 ```
 
 * `reg = <0x7e200000 0xb4>;` property represents an address range used by the device. Each address value is a list of one or more 32 bit integers called cells. Similarly, the length value can either be a list of cells, or empty. The `#address-cells` and `#size-cells` properties in the parent node are used to state how many cells are in each field.  
-From the chapter 6 General Purpose I/O (GPIO) of the [BCM2835-ARM-Peripherals](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2835/BCM2835-ARM-Peripherals.pdf), 0x7e200000 is address of the firs GPIO register GPFSEL0 while 0x7e2000b0 is address of the last GPIO register denoted as Test. All registers are 32-bits except the last one (Test) which is 4 bits in size. According to this, total size of the all GPIO registers is 0xb4.
+From the chapter 6 General Purpose I/O (GPIO) of the [BCM2835-ARM-Peripherals](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2835/BCM2835-ARM-Peripherals.pdf), 0x7e200000 is address of the firs GPIO register GPFSEL0 while 0x7e2000b0 is address of the last GPIO register denoted as Test. All registers are 32-bits except the last one (Test) which is 4 bits in size. According to this, total size of the all GPIO registers is 0xb4.  
+* `interrupts = <2 17>;` [GPIO0 from Bank 2](https://www.kernel.org/doc/Documentation/devicetree/bindings/interrupt-controller/brcm%2Cbcm2835-armctrl-ic.txt) (interrupts in the "IRQ pending 2" register).
+* `#interrupt-cells = <2>;` Specifies the number of cells needed to encode an   interrupt source. The value shall be 2.  
+* `interrupt-controller;` Identifies the node as an interrupt controller
 * `status = "okay";` (or `"ok"` or absent) property, indicates that the device is enabled. Otherwise, status should be `"disabled"`, so that means the device is disabled.  
 
 &nbsp;
