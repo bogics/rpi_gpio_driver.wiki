@@ -218,14 +218,14 @@ But, as there is a need to create multiple entries, dig deeper into the DEVICE_A
 * **Link gpio device with platform device:**  
 `platform_set_drvdata(pdev, gpioDev);`  
 
-* ** Get IRQ number index:**  
+* **Get IRQ number index:**  
 `irq = platform_get_irq(pdev, 0);` 
 
-* ** Register interrupt handler:**  
+* **Register interrupt handler:**  
 `request_irq(irq, test_gpio_interrupt, IRQF_SHARED, dev_name(&pdev->dev), gpioDev);`  
 
-* ** Register the interrupt in the kernel:** 
-`devm_request_irq(&pdev->dev, irq, test_gpio_interrupt, IRQF_SHARED, "test_gpio_int", gpioDev);'
+* **Allocate an interrupt line for a managed device:** 
+`devm_request_irq(&pdev->dev, irq, test_gpio_interrupt, IRQF_SHARED, "test_gpio_int", gpioDev);`
 
 **`}`**  
 
