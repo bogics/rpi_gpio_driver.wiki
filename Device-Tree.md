@@ -53,7 +53,7 @@ There are two ways to compile Device Tree:
   * Insert `dtbo-$(RPI_DT_OVERLAYS) += test_gpio.dtbo` into _arch/arm/boot/dts/overlays/Makefile_
   * `make dtbs`
 2. Independently  
-  * `dtc -I dts -O dtb -o test_gpio.dtbo test_gpio-overlay.dts`  
+  * `./dtc -I dts -O dtb -o test_gpio.dtbo test_gpio-overlay.dts`  
 
 Whatever method is chosen, copy the generated _test_gpio.dtbo_ to the _overlays_ directory of the sd card's boot partition.  
 Add a `dtoverlay=test_gpio` line to the _config.txt_ located into the sd card's boot partition.  
